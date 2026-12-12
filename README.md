@@ -1,12 +1,12 @@
-# Studio Foto Booking — Kelompok 1
+# Studio Foto Booking (Kelompok 1)
 
 Sistem Pendaftaran dan Pemesanan Jasa Fotografi berbasis **Laravel 12** + **MySQL/MariaDB** + **Blade**.
 
 ## Anggota Kelompok 1
-1. **Fajrin Widianto** — Fondasi, Booking & Pembayaran, Laporan, Review PR
-2. **M. Paton Jaelani** — Paket Jasa & Halaman Depan (Publik)
-3. **Naufal Sirajuddin** — Data Fotografer & Galeri Portofolio
-4. **Suhanda** — Halaman Fotografer, Riwayat Pelanggan, Data Contoh, ERD & Slide
+1. **Fajrin Widianto**: Fondasi, Booking & Pembayaran, Laporan, Review PR
+2. **M. Paton Jaelani**: Paket Jasa & Halaman Depan (Publik)
+3. **Naufal Sirajuddin**: Data Fotografer & Galeri Portofolio
+4. **Suhanda**: Halaman Fotografer, Riwayat Pelanggan, Data Contoh, ERD & Slide
 
 ## Cara Setup di Laptop (Lokal)
 
