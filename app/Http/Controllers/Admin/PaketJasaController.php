@@ -3,93 +3,100 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\PaketJasa;
+use App\Http\Requests\Admin\PackageRequest;
+use App\Models\Package;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
 
 class PaketJasaController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
-        $pakets = PaketJasa::query()
-            ->when($request->search, function ($query, $search) {
-                $query->where('nama', 'like', "%{$search}%")
-                    ->orWhere('kategori', 'like', "%{$search}%");
+        $packages = Package::query()
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $search = trim((string) $request->input('search'));
+                $query->where(function ($nested) use ($search) {
+                    $nested->where('name', 'like', "%{$search}%")
+                        ->orWhere('category', 'like', "%{$search}%");
+                });
             })
+            ->when($request->filled('category'), fn ($query) => $query->where('category', $request->input('category')))
             ->latest()
             ->paginate(10)
             ->withQueryString();
 
-        return view('admin.paket-jasa.index', compact('pakets'));
-    }
-
-    public function create()
-    {
-        return view('admin.paket-jasa.create');
-    }
-
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'nama' => 'required|string|max:255',
-            'kategori' => 'required|string|max:100',
-            'harga' => 'required|numeric|min:0',
-            'durasi' => 'required|integer|min:1',
-            'deskripsi' => 'nullable|string',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        return view('admin.paket-jasa.index', [
+            'packages' => $packages,
+            'categories' => Package::CATEGORIES,
         ]);
+    }
 
-        if ($request->hasFile('foto')) {
-            $validated['foto'] = $request->file('foto')
-                ->store('paket-jasa', 'public');
+    public function create(): View
+    {
+        return view('admin.paket-jasa.create', [
+            'categories' => Package::CATEGORIES,
+        ]);
+    }
+
+    public function store(PackageRequest $request): RedirectResponse
+    {
+        $data = $request->validated();
+        $data['is_active'] = $request->boolean('is_active', true);
+
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $request->file('photo')->store('packages', 'public');
         }
 
-        PaketJasa::create($validated);
+        Package::create($data);
 
         return redirect()
             ->route('admin.paket-jasa.index')
             ->with('success', 'Paket jasa berhasil ditambahkan.');
     }
 
-    public function edit(PaketJasa $paketJasa)
+    public function edit(Package $package): View
     {
-        return view('admin.paket-jasa.edit', compact('paketJasa'));
+        return view('admin.paket-jasa.edit', [
+            'package' => $package,
+            'categories' => Package::CATEGORIES,
+        ]);
     }
 
-    public function update(Request $request, PaketJasa $paketJasa)
+    public function update(PackageRequest $request, Package $package): RedirectResponse
     {
-        $validated = $request->validate([
-            'nama' => 'required|string|max:255',
-            'kategori' => 'required|string|max:100',
-            'harga' => 'required|numeric|min:0',
-            'durasi' => 'required|integer|min:1',
-            'deskripsi' => 'nullable|string',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-        ]);
+        $data = $request->validated();
+        $data['is_active'] = $request->boolean('is_active');
 
-        if ($request->hasFile('foto')) {
-            if ($paketJasa->foto) {
-                Storage::disk('public')->delete($paketJasa->foto);
+        if ($request->hasFile('photo')) {
+            if ($package->photo) {
+                Storage::disk('public')->delete($package->photo);
             }
 
-            $validated['foto'] = $request->file('foto')
-                ->store('paket-jasa', 'public');
+            $data['photo'] = $request->file('photo')->store('packages', 'public');
         }
 
-        $paketJasa->update($validated);
+        $package->update($data);
 
         return redirect()
             ->route('admin.paket-jasa.index')
             ->with('success', 'Paket jasa berhasil diperbarui.');
     }
 
-    public function destroy(PaketJasa $paketJasa)
+    public function destroy(Package $package): RedirectResponse
     {
-        if ($paketJasa->foto) {
-            Storage::disk('public')->delete($paketJasa->foto);
+        if ($package->bookings()->exists()) {
+            return redirect()
+                ->route('admin.paket-jasa.index')
+                ->with('error', 'Paket tidak dapat dihapus karena sudah dipakai pada pemesanan.');
         }
 
-        $paketJasa->delete();
+        if ($package->photo) {
+            Storage::disk('public')->delete($package->photo);
+        }
+
+        $package->delete();
 
         return redirect()
             ->route('admin.paket-jasa.index')

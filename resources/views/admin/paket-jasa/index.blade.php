@@ -1,100 +1,78 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Paket Jasa</title>
-    <style>
-        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 30px; }
-        .container { max-width: 1100px; margin: auto; background: white; padding: 25px; border-radius: 10px; }
-        h2 { color: #333; }
-        a, button { padding: 9px 13px; border: none; border-radius: 5px; text-decoration: none; cursor: pointer; }
-        .tambah { background: #198754; color: white; }
-        .edit { background: #ffc107; color: #222; }
-        .hapus { background: #dc3545; color: white; }
-        input { padding: 9px; border: 1px solid #ccc; border-radius: 5px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
-        th { background: #eee; }
-        img { width: 75px; height: 55px; object-fit: cover; }
-        .success { background: #d1e7dd; padding: 12px; margin: 15px 0; }
-        .aksi { display: flex; gap: 5px; }
-    </style>
-</head>
-<body>
-<div class="container">
+@section('title', 'Paket Jasa | Admin')
 
-    <h2>Data Paket Jasa Fotografi</h2>
-
-    @if(session('success'))
-        <div class="success">{{ session('success') }}</div>
-    @endif
-
-    <a href="{{ route('admin.paket-jasa.create') }}" class="tambah">
-        + Tambah Paket
-    </a>
-
-    <form action="{{ route('admin.paket-jasa.index') }}" method="GET" style="margin-top:20px;">
-        <input type="text" name="search" placeholder="Cari nama atau kategori..."
-               value="{{ request('search') }}">
-        <button type="submit">Cari</button>
-        <a href="{{ route('admin.paket-jasa.index') }}">Reset</a>
-    </form>
-
-    <table>
-        <thead>
-            <tr>
-                <th>No</th>
-                <th>Nama Paket</th>
-                <th>Kategori</th>
-                <th>Harga</th>
-                <th>Durasi</th>
-                <th>Foto</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($pakets as $paket)
-                <tr>
-                    <td>{{ $loop->iteration + ($pakets->currentPage() - 1) * $pakets->perPage() }}</td>
-                    <td>{{ $paket->nama }}</td>
-                    <td>{{ $paket->kategori }}</td>
-                    <td>Rp {{ number_format($paket->harga, 0, ',', '.') }}</td>
-                    <td>{{ $paket->durasi }} jam</td>
-                    <td>
-                        @if($paket->foto)
-                            <img src="{{ asset('storage/' . $paket->foto) }}" alt="Foto paket">
-                        @else
-                            Tidak ada foto
-                        @endif
-                    </td>
-                    <td>
-                        <div class="aksi">
-                            <a href="{{ route('admin.paket-jasa.edit', $paket->id) }}" class="edit">Edit</a>
-
-                            <form action="{{ route('admin.paket-jasa.destroy', $paket->id) }}"
-                                  method="POST"
-                                  onsubmit="return confirm('Yakin ingin menghapus paket ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="hapus">Hapus</button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="7" style="text-align:center;">Belum ada data paket jasa.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-
-    <div style="margin-top:20px;">
-        {{ $pakets->links() }}
+@section('content')
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-ink">Data Paket Jasa</h1>
+            <p class="mt-1 text-sm text-muted">Kelola paket fotografi yang tersedia untuk pemesanan.</p>
+        </div>
+        <a href="{{ route('admin.paket-jasa.create') }}" class="inline-flex items-center justify-center min-h-11 px-5 rounded-md bg-accent text-white text-sm font-medium hover:bg-accent-hover">
+            Tambah Paket
+        </a>
     </div>
 
-</div>
-</body>
-</html>
+    <form method="GET" action="{{ route('admin.paket-jasa.index') }}" class="bg-white border border-line rounded-lg p-4 mb-5 flex flex-col sm:flex-row gap-3">
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama atau kategori..." aria-label="Cari paket"
+            class="flex-1 min-h-11 rounded-md border border-line px-3 text-sm bg-white">
+        <select name="category" aria-label="Filter kategori" class="min-h-11 rounded-md border border-line px-3 text-sm bg-white">
+            <option value="">Semua kategori</option>
+            @foreach($categories as $category)
+                <option value="{{ $category }}" @selected(request('category') === $category)>{{ $category }}</option>
+            @endforeach
+        </select>
+        <div class="flex gap-2">
+            <button type="submit" class="min-h-11 px-4 rounded-md bg-ink text-white text-sm font-medium cursor-pointer">Cari</button>
+            <a href="{{ route('admin.paket-jasa.index') }}" class="inline-flex items-center min-h-11 px-4 rounded-md border border-line text-sm text-ink hover:bg-stone-100">Reset</a>
+        </div>
+    </form>
+
+    <div class="bg-white border border-line rounded-lg overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-stone-50 border-b border-line text-xs text-muted">
+                    <tr>
+                        <th class="px-4 py-3 font-medium">No</th>
+                        <th class="px-4 py-3 font-medium">Nama Paket</th>
+                        <th class="px-4 py-3 font-medium">Kategori</th>
+                        <th class="px-4 py-3 font-medium">Harga</th>
+                        <th class="px-4 py-3 font-medium">Durasi</th>
+                        <th class="px-4 py-3 font-medium">Status</th>
+                        <th class="px-4 py-3 font-medium text-right">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-line">
+                    @forelse($packages as $package)
+                        <tr>
+                            <td class="px-4 py-3 tabular-nums">{{ $loop->iteration + ($packages->currentPage() - 1) * $packages->perPage() }}</td>
+                            <td class="px-4 py-3 font-medium text-ink">{{ $package->name }}</td>
+                            <td class="px-4 py-3">{{ $package->category }}</td>
+                            <td class="px-4 py-3 whitespace-nowrap tabular-nums">Rp {{ number_format($package->price, 0, ',', '.') }}</td>
+                            <td class="px-4 py-3 whitespace-nowrap tabular-nums">{{ $package->duration_hours }} jam</td>
+                            <td class="px-4 py-3">
+                                <span class="inline-block px-2 py-0.5 text-xs font-medium rounded-sm border {{ $package->is_active ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 'bg-stone-100 text-stone-700 border-stone-300' }}">
+                                    {{ $package->is_active ? 'Aktif' : 'Nonaktif' }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-right whitespace-nowrap">
+                                <a href="{{ route('admin.paket-jasa.edit', $package) }}" class="text-accent font-medium underline mr-3">Edit</a>
+                                <form method="POST" action="{{ route('admin.paket-jasa.destroy', $package) }}" class="inline" onsubmit="return confirm('Hapus paket ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-red-700 font-medium underline cursor-pointer">Hapus</button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="px-4 py-8 text-center text-muted">Belum ada data paket jasa.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-4">{{ $packages->links() }}</div>
+@endsection
