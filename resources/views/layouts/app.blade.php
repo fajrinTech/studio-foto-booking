@@ -21,27 +21,15 @@
                 <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 text-sm">
                     @auth
                         @if(auth()->user()->isAdmin())
-                            @if(Route::has('admin.dashboard'))
-                                <a href="{{ route('admin.dashboard') }}" class="px-3 py-2 rounded-md {{ request()->routeIs('admin.dashboard') ? 'bg-stone-100 font-semibold text-ink' : 'text-muted hover:text-ink' }}">Dashboard</a>
-                            @endif
+                            <a href="{{ route('admin.dashboard') }}" class="px-3 py-2 rounded-md {{ request()->routeIs('admin.dashboard') ? 'bg-stone-100 font-semibold text-ink' : 'text-muted hover:text-ink' }}">Dashboard</a>
                             <a href="{{ route('admin.paket-jasa.index') }}" class="px-3 py-2 rounded-md {{ request()->routeIs('admin.paket-jasa.*') ? 'bg-stone-100 font-semibold text-ink' : 'text-muted hover:text-ink' }}">Paket Jasa</a>
-                            @if(Route::has('admin.bookings.index'))
-                                <a href="{{ route('admin.bookings.index') }}" class="px-3 py-2 rounded-md {{ request()->routeIs('admin.bookings.*') ? 'bg-stone-100 font-semibold text-ink' : 'text-muted hover:text-ink' }}">Pemesanan</a>
-                            @endif
-                            @if(Route::has('admin.payments.index'))
-                                <a href="{{ route('admin.payments.index') }}" class="px-3 py-2 rounded-md {{ request()->routeIs('admin.payments.*') ? 'bg-stone-100 font-semibold text-ink' : 'text-muted hover:text-ink' }}">Pembayaran</a>
-                            @endif
-                            @if(Route::has('admin.reports.index'))
-                                <a href="{{ route('admin.reports.index') }}" class="px-3 py-2 rounded-md {{ request()->routeIs('admin.reports.*') ? 'bg-stone-100 font-semibold text-ink' : 'text-muted hover:text-ink' }}">Laporan</a>
-                            @endif
+                            <a href="{{ route('admin.bookings.index') }}" class="px-3 py-2 rounded-md {{ request()->routeIs('admin.bookings.*') ? 'bg-stone-100 font-semibold text-ink' : 'text-muted hover:text-ink' }}">Pemesanan</a>
+                            <a href="{{ route('admin.payments.index') }}" class="px-3 py-2 rounded-md {{ request()->routeIs('admin.payments.*') ? 'bg-stone-100 font-semibold text-ink' : 'text-muted hover:text-ink' }}">Pembayaran</a>
+                            <a href="{{ route('admin.reports.index') }}" class="px-3 py-2 rounded-md {{ request()->routeIs('admin.reports.*') ? 'bg-stone-100 font-semibold text-ink' : 'text-muted hover:text-ink' }}">Laporan</a>
                         @elseif(auth()->user()->isCustomer())
                             <a href="{{ route('dashboard') }}" class="px-3 py-2 rounded-md {{ request()->routeIs('dashboard') ? 'bg-stone-100 font-semibold text-ink' : 'text-muted hover:text-ink' }}">Dashboard</a>
-                            @if(Route::has('bookings.index'))
-                                <a href="{{ route('bookings.index') }}" class="px-3 py-2 rounded-md {{ request()->routeIs('bookings.*') ? 'bg-stone-100 font-semibold text-ink' : 'text-muted hover:text-ink' }}">Pemesanan</a>
-                            @endif
-                            @if(Route::has('bookings.create'))
-                                <a href="{{ route('bookings.create') }}" class="ml-1 px-4 py-2 rounded-md bg-accent text-white font-medium hover:bg-accent-hover">Buat Booking</a>
-                            @endif
+                            <a href="{{ route('bookings.index') }}" class="px-3 py-2 rounded-md {{ request()->routeIs('bookings.*') ? 'bg-stone-100 font-semibold text-ink' : 'text-muted hover:text-ink' }}">Pemesanan</a>
+                            <a href="{{ route('bookings.create') }}" class="ml-1 px-4 py-2 rounded-md bg-accent text-white font-medium hover:bg-accent-hover">Buat Booking</a>
                         @else
                             <a href="{{ route('dashboard') }}" class="px-3 py-2 rounded-md {{ request()->routeIs('dashboard') ? 'bg-stone-100 font-semibold text-ink' : 'text-muted hover:text-ink' }}">Dashboard</a>
                         @endif
@@ -74,27 +62,15 @@
                 @auth
                     <p class="px-3 py-2 text-xs text-muted">Masuk sebagai {{ auth()->user()->name }} ({{ auth()->user()->role }})</p>
                     @if(auth()->user()->isAdmin())
-                        @if(Route::has('admin.dashboard'))
-                            <a href="{{ route('admin.dashboard') }}" class="flex items-center min-h-11 px-3 rounded-md text-ink hover:bg-stone-100">Dashboard</a>
-                        @endif
+                        <a href="{{ route('admin.dashboard') }}" class="flex items-center min-h-11 px-3 rounded-md text-ink hover:bg-stone-100">Dashboard</a>
                         <a href="{{ route('admin.paket-jasa.index') }}" class="flex items-center min-h-11 px-3 rounded-md text-ink hover:bg-stone-100">Paket Jasa</a>
-                        @if(Route::has('admin.bookings.index'))
-                            <a href="{{ route('admin.bookings.index') }}" class="flex items-center min-h-11 px-3 rounded-md text-ink hover:bg-stone-100">Pemesanan</a>
-                        @endif
-                        @if(Route::has('admin.payments.index'))
-                            <a href="{{ route('admin.payments.index') }}" class="flex items-center min-h-11 px-3 rounded-md text-ink hover:bg-stone-100">Pembayaran</a>
-                        @endif
-                        @if(Route::has('admin.reports.index'))
-                            <a href="{{ route('admin.reports.index') }}" class="flex items-center min-h-11 px-3 rounded-md text-ink hover:bg-stone-100">Laporan</a>
-                        @endif
+                        <a href="{{ route('admin.bookings.index') }}" class="flex items-center min-h-11 px-3 rounded-md text-ink hover:bg-stone-100">Pemesanan</a>
+                        <a href="{{ route('admin.payments.index') }}" class="flex items-center min-h-11 px-3 rounded-md text-ink hover:bg-stone-100">Pembayaran</a>
+                        <a href="{{ route('admin.reports.index') }}" class="flex items-center min-h-11 px-3 rounded-md text-ink hover:bg-stone-100">Laporan</a>
                     @elseif(auth()->user()->isCustomer())
                         <a href="{{ route('dashboard') }}" class="flex items-center min-h-11 px-3 rounded-md text-ink hover:bg-stone-100">Dashboard</a>
-                        @if(Route::has('bookings.index'))
-                            <a href="{{ route('bookings.index') }}" class="flex items-center min-h-11 px-3 rounded-md text-ink hover:bg-stone-100">Pemesanan</a>
-                        @endif
-                        @if(Route::has('bookings.create'))
-                            <a href="{{ route('bookings.create') }}" class="flex items-center justify-center min-h-11 px-4 rounded-md bg-accent text-white font-medium">Buat Booking</a>
-                        @endif
+                        <a href="{{ route('bookings.index') }}" class="flex items-center min-h-11 px-3 rounded-md text-ink hover:bg-stone-100">Pemesanan</a>
+                        <a href="{{ route('bookings.create') }}" class="flex items-center justify-center min-h-11 px-4 rounded-md bg-accent text-white font-medium">Buat Booking</a>
                     @else
                         <a href="{{ route('dashboard') }}" class="flex items-center min-h-11 px-3 rounded-md text-ink hover:bg-stone-100">Dashboard</a>
                     @endif

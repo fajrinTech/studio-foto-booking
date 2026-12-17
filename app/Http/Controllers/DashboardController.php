@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -15,7 +14,7 @@ class DashboardController extends Controller
         $user = $request->user();
 
         if ($user->isAdmin()) {
-            return redirect()->route(Route::has('admin.dashboard') ? 'admin.dashboard' : 'admin.paket-jasa.index');
+            return redirect()->route('admin.dashboard');
         }
 
         if ($user->isPhotographer()) {

@@ -8,11 +8,9 @@
             <h1 class="text-2xl sm:text-3xl font-bold text-ink">Halo, {{ auth()->user()->name }}</h1>
             <p class="mt-1 text-sm text-muted">Ringkasan pemesanan jasa fotografi dan status pembayaran.</p>
         </div>
-        @if(Route::has('bookings.create'))
-            <a href="{{ route('bookings.create') }}" class="inline-flex items-center justify-center min-h-11 px-5 rounded-md bg-accent text-white text-sm font-medium hover:bg-accent-hover">
-                Buat Booking Baru
-            </a>
-        @endif
+        <a href="{{ route('bookings.create') }}" class="inline-flex items-center justify-center min-h-11 px-5 rounded-md bg-accent text-white text-sm font-medium hover:bg-accent-hover">
+            Buat Booking Baru
+        </a>
     </div>
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -37,9 +35,7 @@
     <section class="bg-white border border-line rounded-lg overflow-hidden">
         <div class="px-5 py-4 border-b border-line flex items-center justify-between gap-3">
             <h2 class="text-lg font-bold text-ink">Pemesanan Terbaru</h2>
-            @if(Route::has('bookings.index'))
-                <a href="{{ route('bookings.index') }}" class="text-sm text-accent font-medium underline">Lihat semua</a>
-            @endif
+            <a href="{{ route('bookings.index') }}" class="text-sm text-accent font-medium underline">Lihat semua</a>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
@@ -66,9 +62,7 @@
                                 </span>
                             </td>
                             <td class="px-4 py-3 text-right whitespace-nowrap">
-                                @if(Route::has('bookings.show'))
-                                    <a href="{{ route('bookings.show', $booking) }}" class="text-accent font-medium underline">Detail</a>
-                                @endif
+                                <a href="{{ route('bookings.show', $booking) }}" class="text-accent font-medium underline">Detail</a>
                             </td>
                         </tr>
                     @empty

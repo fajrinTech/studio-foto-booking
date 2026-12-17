@@ -170,8 +170,7 @@
                 </dl>
             </div>
 
-            @if(Route::has('bookings.payments.store')
-                && ! in_array($booking->status, [\App\Models\Booking::STATUS_CANCELLED, \App\Models\Booking::STATUS_COMPLETED], true)
+            @if(! in_array($booking->status, [\App\Models\Booking::STATUS_CANCELLED, \App\Models\Booking::STATUS_COMPLETED], true)
                 && $booking->remainingAmount() > 0)
                 @php
                     $dpLocked = $booking->payments->where('type', \App\Models\Payment::TYPE_DP)

@@ -15,7 +15,7 @@
                 <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center min-h-11 px-5 rounded-md bg-accent text-white text-sm font-medium hover:bg-accent-hover">
                     Buka Dashboard
                 </a>
-                @if(auth()->user()->isCustomer() && Route::has('bookings.create'))
+                @if(auth()->user()->isCustomer())
                     <a href="{{ route('bookings.create') }}" class="inline-flex items-center justify-center min-h-11 px-5 rounded-md border border-line bg-white text-ink text-sm font-medium hover:bg-stone-100">
                         Pesan Jadwal Baru
                     </a>
@@ -67,7 +67,7 @@
                                     <p class="text-base font-semibold text-ink tabular-nums">Rp {{ number_format($package->price, 0, ',', '.') }}</p>
                                     <p class="text-xs text-muted tabular-nums">Durasi {{ $package->duration_hours }} jam</p>
                                 </div>
-                                @if(Route::has('bookings.create') && (! auth()->check() || auth()->user()->isCustomer()))
+                                @if(! auth()->check() || auth()->user()->isCustomer())
                                     <a href="{{ route('bookings.create', ['package' => $package->id]) }}" class="inline-flex items-center justify-center min-h-11 px-4 rounded-md border border-accent text-accent text-sm font-medium hover:bg-accent hover:text-white">
                                         Pesan Paket
                                     </a>
