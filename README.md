@@ -47,6 +47,8 @@ Semua akun contoh memakai kata sandi `password` (hanya untuk pengembangan lokal)
 - Fotografer: `raka@studiofoto.test`, `nadia@studiofoto.test`
 - Pelanggan: `pelanggan@studiofoto.test`
 
+Foto paket bawaan di `public/images/samples/` adalah contoh ilustrasi untuk kebutuhan demo.
+
 ## Aturan Git & Branch
 
 - `main` : Versi stabil untuk demo/presentasi (jangan push langsung ke sini).

@@ -11,7 +11,8 @@ class HomeController extends Controller
     {
         $packages = Package::query()
             ->where('is_active', true)
-            ->orderBy('price')
+            ->orderByRaw("CASE WHEN name = 'Prewedding Outdoor' THEN 0 WHEN name = 'Wisuda Studio' THEN 1 WHEN name = 'Katalog Produk Dasar' THEN 2 WHEN name = 'Dokumentasi Event' THEN 3 ELSE 4 END")
+            ->orderByDesc('price')
             ->limit(4)
             ->get();
 

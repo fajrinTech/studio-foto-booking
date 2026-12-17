@@ -4,37 +4,224 @@
 @source '../../storage/framework/views/*.php';
 @source "../**/*.blade.php";
 @source "../**/*.js";
+@source "../../app/Models/Booking.php";
+@source "../../app/Models/Payment.php";
 
 @theme {
-    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    --font-serif: Georgia, 'Times New Roman', serif;
-    --color-paper: #F7F5F0;
-    --color-ink: #1C1917;
-    --color-muted: #57534E;
-    --color-line: #DDD8CE;
-    --color-accent: #9A3412;
-    --color-accent-hover: #7C2D12;
+    --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-cream: #FAF3E0;
+    --color-ink: #141413;
+    --color-muted: #4A4640;
+    --color-muted-dark: #D6CFC2;
+    --color-line: #141413;
+    --color-line-soft: #CFC6B2;
+    --color-cobalt: #1B4DFF;
+    --color-cobalt-hover: #1239C4;
+    --color-amber-pop: #FFC629;
+    --color-flash: #FF5A1F;
+    --color-flash-text: #C83211;
+    --color-flash-dark: #FF8A5B;
 }
 
 @layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
     body {
-        background-color: var(--color-paper);
+        background-color: var(--color-cream);
         color: var(--color-ink);
         font-family: var(--font-sans);
+        overflow-x: clip;
         -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3 {
-        font-family: var(--font-serif);
-        letter-spacing: -0.01em;
+        font-family: var(--font-display);
+        letter-spacing: -0.025em;
     }
 
     a:focus-visible,
     button:focus-visible,
     input:focus-visible,
     select:focus-visible,
-    textarea:focus-visible {
-        outline: 2px solid var(--color-accent);
+    textarea:focus-visible,
+    summary:focus-visible,
+    .pkg-card:has(:focus-visible),
+    .photo-card:has(:focus-visible) {
+        outline: 3px solid var(--color-cobalt);
         outline-offset: 2px;
+    }
+}
+
+.poster-shadow {
+    box-shadow: 4px 4px 0 #141413;
+}
+
+.poster-shadow-sm {
+    box-shadow: 2px 2px 0 #141413;
+}
+
+.poster-shadow-lg {
+    box-shadow: 6px 6px 0 #141413;
+}
+
+.poster-shadow-cobalt {
+    box-shadow: 4px 4px 0 #1B4DFF;
+}
+
+.poster-btn {
+    transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.poster-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 #141413;
+}
+
+.poster-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #141413;
+}
+
+.poster-card-link {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.poster-card-link:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 #141413;
+}
+
+.polaroid-card {
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+
+.polaroid-card:hover {
+    transform: rotate(0deg) scale(1.02) !important;
+    z-index: 30;
+}
+
+.sprocket-light {
+    height: 10px;
+    background-image: repeating-linear-gradient(
+        to right,
+        transparent 0 12px,
+        #FAF3E0 12px 26px,
+        transparent 26px 40px
+    );
+}
+
+.sprocket-divider {
+    height: 14px;
+    border-top: 2px solid #141413;
+    border-bottom: 2px solid #141413;
+    background-color: #141413;
+    background-image: repeating-linear-gradient(
+        to right,
+        transparent 0 10px,
+        #FAF3E0 10px 20px,
+        transparent 20px 30px
+    );
+    background-size: 100% 6px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.sprocket-dots {
+    height: 14px;
+    background-color: #141413;
+    background-image: radial-gradient(#FAF3E0 2.5px, transparent 2.5px);
+    background-size: 18px 14px;
+    background-position: center;
+}
+
+.receipt-jagged {
+    position: relative;
+}
+
+.receipt-jagged::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    bottom: -12px;
+    height: 12px;
+    background-image:
+        linear-gradient(135deg, #ffffff 50%, transparent 50%),
+        linear-gradient(225deg, #ffffff 50%, transparent 50%);
+    background-size: 16px 12px;
+    background-repeat: repeat-x;
+    filter: drop-shadow(0 2px 0 #141413);
+}
+
+.barcode-strip {
+    height: 30px;
+    background-image: repeating-linear-gradient(
+        to right,
+        #141413 0 2px, transparent 2px 4px,
+        #141413 4px 5px, transparent 5px 8px,
+        #141413 8px 12px, transparent 12px 14px,
+        #141413 14px 15px, transparent 15px 19px,
+        #141413 19px 22px, transparent 22px 24px
+    );
+}
+
+.zine-input {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 2px solid #141413;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: #141413;
+}
+
+.zine-input::placeholder {
+    color: #6B655B;
+}
+
+.zine-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1875rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.25;
+    border-width: 2px;
+    border-radius: 0.375rem;
+}
+
+.hero-reveal {
+    animation: heroUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .hero-reveal,
+    .poster-btn,
+    .poster-card-link,
+    .polaroid-card {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
     }
 }

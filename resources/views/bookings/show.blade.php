@@ -5,17 +5,17 @@
 @section('content')
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
         <div>
-            <a href="{{ route('bookings.index') }}" class="text-xs text-muted underline">Kembali ke daftar pemesanan</a>
-            <h1 class="mt-1 text-2xl sm:text-3xl font-bold text-ink font-mono">{{ $booking->booking_code }}</h1>
+            <a href="{{ route('bookings.index') }}" class="font-mono text-xs font-bold text-cobalt underline">Kembali ke daftar pemesanan</a>
+            <h1 class="mt-1.5 text-3xl sm:text-4xl font-extrabold text-ink font-mono">{{ $booking->booking_code }}</h1>
             <p class="mt-1 text-sm text-muted">Dibuat {{ $booking->created_at->format('d/m/Y H:i') }} WIB</p>
         </div>
-        <span class="self-start inline-block px-3 py-1 text-xs font-medium rounded-sm border {{ $booking->statusBadgeClass() }}">
+        <span class="self-start zine-badge {{ $booking->statusBadgeClass() }} text-xs px-3 py-1.5 poster-shadow-sm">
             {{ $booking->statusLabel() }}
         </span>
     </div>
 
     @if($booking->status === \App\Models\Booking::STATUS_CANCELLED)
-        <div class="mb-6 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
+        <div class="mb-7 rounded-xl border-2 border-ink bg-red-200 px-5 py-4 text-sm font-bold text-red-950 poster-shadow-sm">
             Pemesanan ini dibatalkan. Slot jadwal fotografer sudah dilepas kembali.
         </div>
     @else
@@ -23,48 +23,51 @@
             $steps = \App\Models\Booking::FLOW_STEPS;
             $currentIndex = array_search($booking->status, $steps, true);
         @endphp
-        <ol aria-label="Tahap pesanan" class="mb-6 grid grid-cols-1 sm:grid-cols-5 gap-2">
-            @foreach($steps as $index => $stepKey)
-                @php
-                    $done = $currentIndex !== false && $index < $currentIndex;
-                    $active = $index === $currentIndex;
-                @endphp
-                <li class="rounded-md border px-3 py-2.5 text-xs {{ $active ? 'border-accent bg-white font-semibold text-accent' : ($done ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-line bg-stone-50 text-muted') }}">
-                    <span class="block tabular-nums">{{ $index + 1 }}.</span>
-                    <span>{{ \App\Models\Booking::STATUS_LABELS[$stepKey] }}</span>
-                </li>
-            @endforeach
-        </ol>
+        <div class="mb-7 rounded-xl border-2 border-ink bg-ink text-cream overflow-hidden poster-shadow">
+            <div class="sprocket-light mt-1.5" aria-hidden="true"></div>
+            <ol aria-label="Tahap pesanan" class="p-4 grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+                @foreach($steps as $index => $stepKey)
+                    @php
+                        $done = $currentIndex !== false && $index < $currentIndex;
+                        $active = $index === $currentIndex;
+                    @endphp
+                    <li class="rounded-md border-2 px-3 py-2.5 text-xs {{ $active ? 'border-amber-pop bg-amber-pop text-ink font-bold' : ($done ? 'border-emerald-400 bg-stone-900 text-emerald-300 font-semibold' : 'border-stone-700 bg-stone-950/70 text-muted-dark') }}">
+                        <span class="block font-mono tabular-nums">0{{ $index + 1 }}</span>
+                        <span class="mt-0.5 block">{{ \App\Models\Booking::STATUS_LABELS[$stepKey] }}</span>
+                    </li>
+                @endforeach
+            </ol>
+        </div>
     @endif
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <div class="lg:col-span-2 space-y-6">
-            <section class="bg-white border border-line rounded-lg p-6">
-                <h2 class="text-lg font-bold text-ink">Informasi Pemotretan</h2>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <div class="lg:col-span-8 space-y-6">
+            <section class="bg-white border-2 border-ink rounded-xl p-6 poster-shadow">
+                <h2 class="text-xl font-extrabold text-ink pb-3 border-b-2 border-ink">Informasi Pemotretan</h2>
                 <dl class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                     <div>
-                        <dt class="text-xs text-muted">Paket Jasa</dt>
-                        <dd class="mt-0.5 font-medium text-ink">{{ $booking->package->name }} ({{ $booking->package->category }})</dd>
+                        <dt class="font-mono text-xs text-muted uppercase">Paket Jasa</dt>
+                        <dd class="mt-0.5 font-bold text-ink">{{ $booking->package->name }} ({{ $booking->package->category }})</dd>
                     </div>
                     <div>
-                        <dt class="text-xs text-muted">Fotografer</dt>
-                        <dd class="mt-0.5 font-medium text-ink">{{ $booking->photographer->user->name }}</dd>
+                        <dt class="font-mono text-xs text-muted uppercase">Fotografer</dt>
+                        <dd class="mt-0.5 font-bold text-ink">{{ $booking->photographer->user->name }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs text-muted">Tanggal</dt>
-                        <dd class="mt-0.5 font-medium text-ink tabular-nums">{{ $booking->shoot_date->format('d/m/Y') }}</dd>
+                        <dt class="font-mono text-xs text-muted uppercase">Tanggal</dt>
+                        <dd class="mt-0.5 font-mono font-bold text-ink tabular-nums">{{ $booking->shoot_date->format('d/m/Y') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs text-muted">Waktu</dt>
-                        <dd class="mt-0.5 font-medium text-ink tabular-nums">{{ $booking->formattedTimeRange() }} WIB ({{ $booking->package->duration_hours }} jam)</dd>
+                        <dt class="font-mono text-xs text-muted uppercase">Waktu</dt>
+                        <dd class="mt-0.5 font-mono font-bold text-ink tabular-nums">{{ $booking->formattedTimeRange() }} WIB ({{ $booking->package->duration_hours }} jam)</dd>
                     </div>
                     <div class="sm:col-span-2">
-                        <dt class="text-xs text-muted">Lokasi</dt>
+                        <dt class="font-mono text-xs text-muted uppercase">Lokasi</dt>
                         <dd class="mt-0.5 text-ink">{{ $booking->location }}</dd>
                     </div>
                     @if($booking->notes)
                         <div class="sm:col-span-2">
-                            <dt class="text-xs text-muted">Catatan</dt>
+                            <dt class="font-mono text-xs text-muted uppercase">Catatan</dt>
                             <dd class="mt-0.5 text-ink">{{ $booking->notes }}</dd>
                         </div>
                     @endif
@@ -77,16 +80,16 @@
                         && filter_var($booking->result_link, FILTER_VALIDATE_URL)
                         && preg_match('/^https?:\/\//i', $booking->result_link);
                 @endphp
-                <section class="bg-white border border-line rounded-lg p-6">
-                    <h2 class="text-lg font-bold text-ink">Hasil Foto</h2>
-                    <div class="mt-3 flex flex-wrap gap-3 text-sm">
+                <section class="bg-cobalt text-white border-2 border-ink rounded-xl p-6 poster-shadow">
+                    <h2 class="text-xl font-extrabold text-white">Hasil Foto Tersedia</h2>
+                    <div class="mt-4 flex flex-wrap gap-3 text-sm">
                         @if($safeLink)
-                            <a href="{{ $booking->result_link }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 px-4 rounded-md bg-accent text-white font-medium hover:bg-accent-hover">
+                            <a href="{{ $booking->result_link }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 px-5 rounded-full border-2 border-ink bg-amber-pop text-ink font-bold poster-shadow-sm poster-btn">
                                 Buka Tautan Hasil Foto
                             </a>
                         @endif
                         @if($booking->result_file && \Illuminate\Support\Facades\Storage::disk('public')->exists($booking->result_file))
-                            <a href="{{ asset('storage/'.$booking->result_file) }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 px-4 rounded-md border border-line text-ink font-medium hover:bg-stone-100">
+                            <a href="{{ asset('storage/'.$booking->result_file) }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 px-5 rounded-full border-2 border-ink bg-white text-ink font-bold poster-shadow-sm poster-btn">
                                 Unduh Berkas Hasil
                             </a>
                         @endif
@@ -94,41 +97,40 @@
                 </section>
             @endif
 
-            <section class="bg-white border border-line rounded-lg overflow-hidden">
-                <div class="px-6 py-4 border-b border-line">
-                    <h2 class="text-lg font-bold text-ink">Riwayat Bukti Pembayaran</h2>
+            <section class="bg-white border-2 border-ink rounded-xl overflow-hidden poster-shadow">
+                <div class="px-5 py-3.5 bg-ink text-cream border-b-2 border-ink flex items-center justify-between">
+                    <h2 class="text-base font-extrabold text-cream">Riwayat Bukti Pembayaran</h2>
+                    <span class="font-mono text-xs text-amber-pop">{{ $booking->payments->count() }} ENTRI</span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm text-left">
-                        <thead class="bg-stone-50 border-b border-line text-xs text-muted">
+                        <thead class="bg-cream border-b-2 border-ink font-mono text-[11px] text-ink uppercase">
                             <tr>
-                                <th class="px-4 py-3 font-medium">Jenis</th>
-                                <th class="px-4 py-3 font-medium">Nominal</th>
-                                <th class="px-4 py-3 font-medium">Bukti</th>
-                                <th class="px-4 py-3 font-medium">Status</th>
-                                <th class="px-4 py-3 font-medium">Catatan</th>
+                                <th class="px-4 py-3 font-bold">Jenis</th>
+                                <th class="px-4 py-3 font-bold">Nominal</th>
+                                <th class="px-4 py-3 font-bold">Bukti</th>
+                                <th class="px-4 py-3 font-bold">Status</th>
+                                <th class="px-4 py-3 font-bold">Catatan</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-line">
+                        <tbody class="divide-y divide-line-soft">
                             @forelse($booking->payments as $payment)
                                 <tr>
-                                    <td class="px-4 py-3">{{ $payment->typeLabel() }}</td>
-                                    <td class="px-4 py-3 whitespace-nowrap tabular-nums">Rp {{ number_format($payment->amount, 0, ',', '.') }}</td>
+                                    <td class="px-4 py-3 font-semibold">{{ $payment->typeLabel() }}</td>
+                                    <td class="px-4 py-3 font-mono whitespace-nowrap tabular-nums">Rp {{ number_format($payment->amount, 0, ',', '.') }}</td>
                                     <td class="px-4 py-3 whitespace-nowrap">
                                         @if(\Illuminate\Support\Facades\Storage::disk('public')->exists($payment->proof_path))
-                                            <a href="{{ asset('storage/'.$payment->proof_path) }}" target="_blank" rel="noopener noreferrer" class="text-accent underline">Lihat bukti</a>
+                                            <a href="{{ asset('storage/'.$payment->proof_path) }}" target="_blank" rel="noopener noreferrer" class="text-cobalt font-bold underline">Lihat bukti</a>
                                         @else
-                                            <span class="text-xs text-muted">Contoh data</span>
+                                            <span class="font-mono text-xs text-muted">Contoh data</span>
                                         @endif
                                     </td>
                                     <td class="px-4 py-3">
-                                        <span class="inline-block px-2 py-0.5 text-xs font-medium rounded-sm border {{ $payment->statusBadgeClass() }}">
-                                            {{ $payment->statusLabel() }}
-                                        </span>
+                                        <span class="zine-badge {{ $payment->statusBadgeClass() }}">{{ $payment->statusLabel() }}</span>
                                     </td>
                                     <td class="px-4 py-3 text-xs text-muted">
                                         @if($payment->status === \App\Models\Payment::STATUS_REJECTED && $payment->rejection_reason)
-                                            <span class="text-red-800">{{ $payment->rejection_reason }}</span>
+                                            <span class="font-semibold text-red-800">{{ $payment->rejection_reason }}</span>
                                         @elseif($payment->verified_at)
                                             Diverifikasi {{ $payment->verified_at->format('d/m/Y H:i') }}
                                         @else
@@ -138,7 +140,9 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="px-4 py-6 text-center text-muted">Belum ada bukti pembayaran yang diunggah.</td>
+                                    <td colspan="5" class="px-4 py-8 text-center text-muted">
+                                        Belum ada bukti transfer. Unggah bukti DP pada panel di samping agar jadwal segera dikonfirmasi.
+                                    </td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -147,25 +151,26 @@
             </section>
         </div>
 
-        <aside class="space-y-6">
-            <div class="bg-white border border-line rounded-lg p-6">
-                <h2 class="text-lg font-bold text-ink">Ringkasan Pembayaran</h2>
+        <aside class="lg:col-span-4 space-y-6">
+            <div class="receipt-jagged bg-white border-2 border-b-0 border-ink rounded-t-xl p-6 poster-shadow mb-3">
+                <p class="font-mono text-[11px] font-bold text-muted uppercase">Ringkasan Tagihan</p>
+                <h2 class="text-xl font-extrabold text-ink pb-3 border-b-2 border-ink">RINCIAN BIAYA</h2>
                 <dl class="mt-4 space-y-2.5 text-sm">
                     <div class="flex justify-between gap-2">
                         <dt class="text-muted">Total Biaya</dt>
-                        <dd class="font-medium text-ink tabular-nums">Rp {{ number_format($booking->total_price, 0, ',', '.') }}</dd>
+                        <dd class="font-mono font-bold text-ink tabular-nums">Rp {{ number_format($booking->total_price, 0, ',', '.') }}</dd>
                     </div>
                     <div class="flex justify-between gap-2">
                         <dt class="text-muted">Minimal DP ({{ \App\Models\Booking::DP_PERCENT }}%)</dt>
-                        <dd class="text-ink tabular-nums">Rp {{ number_format($booking->dp_amount, 0, ',', '.') }}</dd>
+                        <dd class="font-mono text-ink tabular-nums">Rp {{ number_format($booking->dp_amount, 0, ',', '.') }}</dd>
                     </div>
                     <div class="flex justify-between gap-2">
                         <dt class="text-muted">Terverifikasi</dt>
-                        <dd class="text-emerald-900 font-medium tabular-nums">Rp {{ number_format($booking->verifiedPaidAmount(), 0, ',', '.') }}</dd>
+                        <dd class="font-mono font-bold text-emerald-900 tabular-nums">Rp {{ number_format($booking->verifiedPaidAmount(), 0, ',', '.') }}</dd>
                     </div>
-                    <div class="pt-2.5 border-t border-line flex justify-between gap-2">
-                        <dt class="font-medium text-ink">Sisa Tagihan</dt>
-                        <dd class="font-semibold text-accent tabular-nums">Rp {{ number_format($booking->remainingAmount(), 0, ',', '.') }}</dd>
+                    <div class="mt-3 rounded-lg border-2 border-ink bg-amber-pop px-3.5 py-2.5 flex justify-between items-center gap-2">
+                        <dt class="font-display text-sm font-extrabold text-ink">Sisa Tagihan</dt>
+                        <dd class="font-mono text-base font-bold text-ink tabular-nums">Rp {{ number_format($booking->remainingAmount(), 0, ',', '.') }}</dd>
                     </div>
                 </dl>
             </div>
@@ -181,13 +186,13 @@
                         ->isNotEmpty();
                 @endphp
                 @if(! $dpLocked || ! $finalLocked)
-                    <form method="POST" action="{{ route('bookings.payments.store', $booking) }}" enctype="multipart/form-data" class="bg-white border border-line border-t-2 border-t-accent rounded-lg p-6 space-y-4">
+                    <form method="POST" action="{{ route('bookings.payments.store', $booking) }}" enctype="multipart/form-data" class="bg-white border-2 border-ink rounded-xl p-6 poster-shadow space-y-4">
                         @csrf
-                        <h2 class="text-lg font-bold text-ink">Unggah Bukti Transfer</h2>
+                        <h2 class="text-lg font-extrabold text-ink">Unggah Bukti Transfer</h2>
 
                         <div>
-                            <label for="type" class="block text-sm font-medium text-ink">Jenis Pembayaran</label>
-                            <select id="type" name="type" required class="mt-1 block w-full min-h-11 rounded-md border border-line px-3 text-sm bg-white">
+                            <label for="type" class="block text-sm font-bold text-ink mb-1">Jenis Pembayaran</label>
+                            <select id="type" name="type" required class="zine-input">
                                 @if(! $dpLocked && $booking->remainingAmount() >= $booking->dp_amount)
                                     <option value="dp" @selected(old('type') === 'dp')>
                                         DP (30%) - Rp {{ number_format($booking->dp_amount, 0, ',', '.') }}
@@ -200,22 +205,22 @@
                                 @endif
                             </select>
                             @error('type')
-                                <p class="mt-1 text-xs text-red-700">{{ $message }}</p>
+                                <p class="mt-1 text-xs font-semibold text-red-700">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <div>
-                            <label for="proof" class="block text-sm font-medium text-ink">Bukti Transfer</label>
+                            <label for="proof" class="block text-sm font-bold text-ink mb-1">Bukti Transfer</label>
                             <input id="proof" type="file" name="proof" required accept="image/jpeg,image/png,image/webp,application/pdf"
-                                class="mt-1 block w-full text-sm text-muted file:mr-3 file:min-h-11 file:px-3 file:rounded-md file:border file:border-line file:bg-stone-50 file:text-ink file:text-xs">
+                                class="block w-full text-xs text-muted file:mr-3 file:min-h-11 file:px-3.5 file:rounded-md file:border-2 file:border-ink file:bg-cream file:text-ink file:font-bold file:cursor-pointer">
                             <p class="mt-1 text-xs text-muted">JPG, PNG, WEBP, atau PDF, maksimal 4 MB.</p>
                             @error('proof')
-                                <p class="mt-1 text-xs text-red-700">{{ $message }}</p>
+                                <p class="mt-1 text-xs font-semibold text-red-700">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        <button type="submit" data-loading-text="Mengunggah..."
-                            class="w-full min-h-11 rounded-md bg-accent text-white text-sm font-medium hover:bg-accent-hover cursor-pointer">
+                        <button type="submit" data-loading-text="Mengunggah bukti..."
+                            class="w-full min-h-12 rounded-full border-2 border-ink bg-flash text-ink text-sm font-bold poster-shadow poster-btn cursor-pointer">
                             Kirim Bukti Bayar
                         </button>
                     </form>
@@ -223,11 +228,11 @@
             @endif
 
             @if($booking->canBeCancelledByCustomer())
-                <form method="POST" action="{{ route('bookings.cancel', $booking) }}" onsubmit="return confirm('Batalkan pemesanan ini?')" class="bg-white border border-line rounded-lg p-4">
+                <form method="POST" action="{{ route('bookings.cancel', $booking) }}" onsubmit="return confirm('Batalkan pemesanan ini?')" class="bg-white border-2 border-ink rounded-xl p-4">
                     @csrf
                     @method('PATCH')
                     <button type="submit" data-loading-text="Membatalkan..."
-                        class="w-full min-h-11 rounded-md border border-red-300 text-red-800 text-sm font-medium hover:bg-red-50 cursor-pointer">
+                        class="w-full min-h-11 rounded-md border-2 border-ink bg-red-100 text-red-950 text-sm font-bold hover:bg-red-200 cursor-pointer">
                         Batalkan Pemesanan
                     </button>
                 </form>

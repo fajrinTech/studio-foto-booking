@@ -84,6 +84,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 2500000,
                 'duration_hours' => 4,
                 'description' => 'Sesi foto outdoor 1 lokasi, 40 foto edit warna, dan seluruh file softcopy.',
+                'photo' => 'images/samples/prewedding.jpg',
                 'is_active' => true,
             ]
         );
@@ -95,6 +96,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 450000,
                 'duration_hours' => 1,
                 'description' => 'Sesi studio maksimal 5 orang, 15 foto edit, dan 2 cetak ukuran 10R.',
+                'photo' => 'images/samples/wisuda.jpg',
                 'is_active' => true,
             ]
         );
@@ -106,6 +108,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 600000,
                 'duration_hours' => 2,
                 'description' => 'Pemotretan hingga 15 item produk dengan latar polos atau properti studio.',
+                'photo' => 'images/samples/produk.jpg',
                 'is_active' => true,
             ]
         );
@@ -117,6 +120,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 1500000,
                 'duration_hours' => 3,
                 'description' => 'Liputan acara seminar, lamaran, atau gathering dengan hasil sortir dan edit.',
+                'photo' => 'images/samples/event.jpg',
                 'is_active' => true,
             ]
         );

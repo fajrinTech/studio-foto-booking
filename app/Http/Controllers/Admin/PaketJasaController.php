@@ -70,7 +70,7 @@ class PaketJasaController extends Controller
         $data['is_active'] = $request->boolean('is_active');
 
         if ($request->hasFile('photo')) {
-            if ($package->photo) {
+            if ($package->photo && ! str_starts_with($package->photo, 'images/')) {
                 Storage::disk('public')->delete($package->photo);
             }
 
@@ -92,7 +92,7 @@ class PaketJasaController extends Controller
                 ->with('error', 'Paket tidak dapat dihapus karena sudah dipakai pada pemesanan.');
         }
 
-        if ($package->photo) {
+        if ($package->photo && ! str_starts_with($package->photo, 'images/')) {
             Storage::disk('public')->delete($package->photo);
         }
 

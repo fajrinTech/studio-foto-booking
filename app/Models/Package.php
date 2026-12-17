@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Package extends Model
 {
@@ -45,5 +46,18 @@ class Package extends Model
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
+    }
+
+    public function photoUrl(): ?string
+    {
+        if (! $this->photo) {
+            return null;
+        }
+
+        if (str_starts_with($this->photo, 'images/')) {
+            return file_exists(public_path($this->photo)) ? asset($this->photo) : null;
+        }
+
+        return Storage::disk('public')->exists($this->photo) ? asset('storage/'.$this->photo) : null;
     }
 }
