@@ -28,17 +28,24 @@ Pastikan sudah install **PHP 8.2+**, **Composer**, **Node.js**, dan **MySQL/Mari
    cp .env.example .env
    php artisan key:generate
    ```
-4. Buat database MySQL/MariaDB bernama `studio_foto_booking` (cek `DB_USERNAME` & `DB_PASSWORD` di `.env`), lalu jalankan migrasi & link storage:
+4. Buat database MySQL/MariaDB bernama `studio_foto_booking` (cek `DB_USERNAME` & `DB_PASSWORD` di `.env`), lalu jalankan migrasi + data awal & link storage:
    ```bash
-   php artisan migrate
+   php artisan migrate --seed
    php artisan storage:link
    ```
-5. Jalankan server lokal (buka 2 terminal):
+5. Jalankan server lokal (buka 2 terminal), atau jalankan `npm run build` sekali lalu cukup `php artisan serve`:
    ```bash
    php artisan serve
    npm run dev
    ```
    Buka browser di `http://127.0.0.1:8000`.
+
+### Akun Contoh (Seeder)
+
+Semua akun contoh memakai kata sandi `password` (hanya untuk pengembangan lokal):
+- Admin: `admin@studiofoto.test`
+- Fotografer: `raka@studiofoto.test`, `nadia@studiofoto.test`
+- Pelanggan: `pelanggan@studiofoto.test`
 
 ## Aturan Git & Branch
 
